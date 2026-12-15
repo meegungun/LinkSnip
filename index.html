@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkSnip - URL Shortener</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 520px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #123b63;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #174f7d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #103b60;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        #message {
+            color: #dc2626;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>LinkSnip</h1>
+
+        <p class="subtitle">
+            Make your long URLs short and simple.
+        </p>
+
+        <form id="shortenForm">
+
+            <label for="longUrl">Enter your long URL</label>
+
+            <input
+                type="url"
+                id="longUrl"
+                placeholder="https://example.com/your-long-url"
+                required
+            >
+
+            <button type="submit">Shorten URL</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div id="result">
+            <strong>Your shortened URL:</strong>
+            <p id="shortUrl"></p>
+        </div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("shortenForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const longUrl =
+                document.getElementById("longUrl").value.trim();
+
+            const result =
+                document.getElementById("result");
+
+            const shortUrl =
+                document.getElementById("shortUrl");
+
+            const message =
+                document.getElementById("message");
+
+            if (!longUrl) {
+                message.textContent = "Please enter a URL.";
+                result.style.display = "none";
+                return;
+            }
+
+            message.textContent = "";
+
+            // Placeholder result for Week 1
+            shortUrl.textContent =
+                "https://linksnip.example/abc123";
+
+            result.style.display = "block";
+
+        });
+
+    </script>
+
+</body>
+</html>
